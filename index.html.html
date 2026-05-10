@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Classement 2CS IA — ESTIN 2025/2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --forbes-black: #0a0a0a;
+    --forbes-red: #c8102e;
+    --forbes-gold: #b8972e;
+    --forbes-gold-light: #d4a843;
+    --forbes-white: #f5f0e8;
+    --forbes-cream: #ede8dc;
+    --forbes-gray: #6b6560;
+    --forbes-dark-gray: #2a2520;
+    --border-thin: 1px solid #2a2520;
+    --border-gold: 1px solid #b8972e;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--forbes-white);
+    font-family: 'EB Garamond', Georgia, serif;
+    color: var(--forbes-black);
+    min-height: 100vh;
+  }
+
+  /* ── MASTHEAD ── */
+  .masthead {
+    background: var(--forbes-black);
+    padding: 0;
+    border-bottom: 3px solid var(--forbes-red);
+  }
+  .masthead-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 48px;
+    border-bottom: var(--border-gold);
+  }
+  .forbes-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 42px;
+    font-weight: 900;
+    color: var(--forbes-white);
+    letter-spacing: -1px;
+    line-height: 1;
+  }
+  .forbes-logo span { color: var(--forbes-red); }
+  .masthead-badge {
+    text-align: right;
+    color: var(--forbes-gold);
+    font-family: 'EB Garamond', serif;
+    font-style: italic;
+    font-size: 13px;
+    letter-spacing: 0.05em;
+    line-height: 1.5;
+  }
+  .masthead-bottom {
+    padding: 10px 48px;
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+  .masthead-tag {
+    font-family: 'EB Garamond', serif;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--forbes-gray);
+  }
+  .masthead-tag.red { color: var(--forbes-red); font-weight: 600; }
+  .masthead-tag.gold { color: var(--forbes-gold); font-weight: 600; }
+  .masthead-sep { color: var(--forbes-dark-gray); font-size: 18px; }
+
+  /* ── HERO HEADER ── */
+  .hero {
+    background: var(--forbes-black);
+    padding: 48px 48px 36px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: 0; right: 0; bottom: 0;
+    width: 40%;
+    background: repeating-linear-gradient(
+      -45deg,
+      transparent,
+      transparent 6px,
+      rgba(184,151,46,0.055) 6px,
+      rgba(184,151,46,0.055) 7px
+    );
+  }
+  /* AI circuit accent */
+  .hero::after {
+    content: 'AI';
+    position: absolute;
+    right: 48px;
+    bottom: 24px;
+    font-family: 'Playfair Display', serif;
+    font-size: 120px;
+    font-weight: 900;
+    color: var(--forbes-gold);
+    opacity: 0.05;
+    letter-spacing: -6px;
+    line-height: 1;
+    user-select: none;
+  }
+  .hero-eyebrow {
+    font-size: 11px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--forbes-red);
+    font-family: 'EB Garamond', serif;
+    font-weight: 600;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .hero-eyebrow::before, .hero-eyebrow::after {
+    content: '';
+    flex: none;
+    width: 32px;
+    height: 1px;
+    background: var(--forbes-red);
+  }
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 58px;
+    font-weight: 900;
+    color: var(--forbes-white);
+    line-height: 1.0;
+    letter-spacing: -1px;
+    max-width: 700px;
+    margin-bottom: 12px;
+  }
+  .hero-title em { font-style: italic; color: var(--forbes-gold-light); }
+  .hero-specialty {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--forbes-red);
+    color: var(--forbes-white);
+    font-family: 'EB Garamond', serif;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    padding: 6px 16px;
+    margin-bottom: 20px;
+  }
+  .hero-meta {
+    display: flex;
+    gap: 32px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .hero-meta-item {
+    color: var(--forbes-gray);
+    font-size: 13px;
+    letter-spacing: 0.03em;
+    line-height: 1.4;
+  }
+  .hero-meta-item strong {
+    color: var(--forbes-gold);
+    display: block;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    font-weight: 600;
+    margin-bottom: 2px;
+  }
+  .hero-divider {
+    width: 1px;
+    height: 36px;
+    background: var(--forbes-dark-gray);
+    flex-shrink: 0;
+  }
+
+  /* ── CONTENT ── */
+  .content {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 40px 32px 60px;
+  }
+
+  /* ── SECTION HEADER ── */
+  .section-header {
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+    margin-bottom: 6px;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--forbes-black);
+    white-space: nowrap;
+  }
+  .section-line {
+    flex: 1;
+    height: 1px;
+    background: var(--forbes-black);
+    position: relative;
+    top: -4px;
+  }
+  .section-sub {
+    font-size: 12px;
+    color: var(--forbes-gray);
+    letter-spacing: 0.1em;
+    margin-bottom: 28px;
+    font-style: italic;
+  }
+
+  /* ── PODIUM TOP 3 ── */
+  .podium {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 2px;
+    margin-bottom: 2px;
+    border: var(--border-thin);
+  }
+  .podium-card {
+    padding: 28px 22px 24px;
+    position: relative;
+    overflow: hidden;
+    background: var(--forbes-cream);
+    border-right: var(--border-thin);
+  }
+  .podium-card:last-child { border-right: none; }
+  .podium-card.rank-1 {
+    background: var(--forbes-black);
+    color: var(--forbes-white);
+  }
+  .podium-card.rank-1::after {
+    content: '';
+    position: absolute;
+    bottom: 0; right: 0;
+    width: 90px; height: 90px;
+    background: radial-gradient(circle at bottom right, rgba(184,151,46,0.28), transparent 70%);
+  }
+  .podium-rank {
+    font-family: 'Playfair Display', serif;
+    font-size: 80px;
+    font-weight: 900;
+    line-height: 1;
+    color: var(--forbes-cream);
+    opacity: 0.1;
+    position: absolute;
+    top: 4px; right: 10px;
+    letter-spacing: -4px;
+    user-select: none;
+  }
+  .rank-1 .podium-rank { color: var(--forbes-gold); opacity: 0.18; }
+  .podium-medal {
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--forbes-gold);
+    font-family: 'EB Garamond', serif;
+    font-weight: 600;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .podium-medal::before {
+    content: '';
+    display: inline-block;
+    width: 18px; height: 1px;
+    background: var(--forbes-gold);
+  }
+  .rank-2 .podium-medal, .rank-3 .podium-medal { color: var(--forbes-gray); }
+  .rank-2 .podium-medal::before, .rank-3 .podium-medal::before { background: var(--forbes-gray); }
+  .podium-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 6px;
+    color: inherit;
+    position: relative;
+    z-index: 1;
+  }
+  .rank-1 .podium-name { font-size: 19px; color: var(--forbes-white); }
+  .podium-fname {
+    font-weight: 400;
+    font-style: italic;
+    font-size: 0.85em;
+    display: block;
+    color: var(--forbes-gold-light);
+  }
+  .rank-2 .podium-fname, .rank-3 .podium-fname { color: var(--forbes-gray); }
+  .podium-score {
+    font-size: 30px;
+    font-weight: 600;
+    font-family: 'Playfair Display', serif;
+    position: relative;
+    z-index: 1;
+    margin-top: 14px;
+    color: var(--forbes-gold);
+  }
+  .rank-2 .podium-score, .rank-3 .podium-score { color: var(--forbes-black); font-size: 24px; }
+  .podium-score span {
+    font-size: 12px;
+    font-family: 'EB Garamond', serif;
+    letter-spacing: 0.1em;
+    color: var(--forbes-gray);
+    margin-left: 2px;
+  }
+
+  /* ── RANKING TABLE ── */
+  .ranking-table {
+    border: var(--border-thin);
+    border-top: none;
+  }
+  .table-header {
+    display: grid;
+    grid-template-columns: 64px 1fr 120px;
+    background: var(--forbes-dark-gray);
+    color: var(--forbes-gold);
+    padding: 10px 20px;
+    font-size: 10px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    font-family: 'EB Garamond', serif;
+    font-weight: 600;
+  }
+  .table-header .col-score { text-align: right; }
+
+  .row {
+    display: grid;
+    grid-template-columns: 64px 1fr 120px;
+    padding: 14px 20px;
+    border-bottom: 1px solid var(--forbes-cream);
+    align-items: center;
+    transition: background 0.15s;
+  }
+  .row:hover { background: var(--forbes-cream); }
+  .row:last-child { border-bottom: none; }
+  .row:nth-child(even) { background: rgba(237,232,220,0.4); }
+  .row:nth-child(even):hover { background: var(--forbes-cream); }
+
+  .row-rank {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 900;
+    color: var(--forbes-cream);
+    -webkit-text-stroke: 1px var(--forbes-dark-gray);
+    line-height: 1;
+  }
+  .row-name { line-height: 1.25; }
+  .row-lname {
+    font-family: 'Playfair Display', serif;
+    font-size: 15px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--forbes-black);
+  }
+  .row-fname {
+    font-size: 13px;
+    color: var(--forbes-gray);
+    font-style: italic;
+  }
+  .row-score {
+    text-align: right;
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--forbes-black);
+  }
+  .row-score .bar {
+    display: block;
+    height: 2px;
+    background: var(--forbes-red);
+    margin-top: 4px;
+    margin-left: auto;
+    border-radius: 1px;
+  }
+
+  /* ── STATS STRIP ── */
+  .stats-strip {
+    margin-top: 36px;
+    border: var(--border-thin);
+    background: var(--forbes-black);
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    overflow: hidden;
+  }
+  .stat {
+    padding: 22px 16px;
+    border-right: 1px solid var(--forbes-dark-gray);
+    text-align: center;
+  }
+  .stat:last-child { border-right: none; }
+  .stat-value {
+    font-family: 'Playfair Display', serif;
+    font-size: 30px;
+    font-weight: 900;
+    color: var(--forbes-gold);
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+  .stat-label {
+    font-size: 10px;
+    color: var(--forbes-gray);
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    font-family: 'EB Garamond', serif;
+    line-height: 1.4;
+  }
+
+  /* ── SPECIALTY BADGE ── */
+  .specialty-banner {
+    margin-top: 32px;
+    border: var(--border-gold);
+    display: flex;
+    align-items: stretch;
+    overflow: hidden;
+  }
+  .specialty-banner-label {
+    background: var(--forbes-gold);
+    color: var(--forbes-black);
+    font-family: 'EB Garamond', serif;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    padding: 14px 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 36px;
+  }
+  .specialty-banner-content {
+    padding: 18px 24px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+  .specialty-banner-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--forbes-black);
+  }
+  .specialty-banner-title em {
+    font-style: italic;
+    color: var(--forbes-red);
+  }
+  .specialty-banner-desc {
+    font-size: 12px;
+    color: var(--forbes-gray);
+    font-style: italic;
+    line-height: 1.6;
+    border-left: var(--border-gold);
+    padding-left: 20px;
+    max-width: 420px;
+  }
+
+  /* ── FOOTER ── */
+  .footer {
+    margin-top: 40px;
+    padding-top: 16px;
+    border-top: var(--border-gold);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .footer-note {
+    font-size: 11px;
+    color: var(--forbes-gray);
+    font-style: italic;
+    line-height: 1.6;
+    max-width: 520px;
+  }
+  .footer-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 900;
+    color: var(--forbes-black);
+    letter-spacing: -0.5px;
+    opacity: 0.28;
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeSlideIn {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .hero            { animation: fadeSlideIn 0.5s ease both; }
+  .podium          { animation: fadeSlideIn 0.5s 0.15s ease both; }
+  .ranking-table   { animation: fadeSlideIn 0.5s 0.25s ease both; }
+  .stats-strip     { animation: fadeSlideIn 0.5s 0.35s ease both; }
+  .specialty-banner{ animation: fadeSlideIn 0.5s 0.42s ease both; }
+
+  @media (max-width: 640px) {
+    .masthead-top, .masthead-bottom, .hero { padding-left: 20px; padding-right: 20px; }
+    .hero-title { font-size: 34px; }
+    .hero::after { font-size: 70px; right: 20px; }
+    .podium { grid-template-columns: 1fr; }
+    .podium-card { border-right: none; border-bottom: var(--border-thin); }
+    .stats-strip { grid-template-columns: 1fr 1fr; }
+    .content { padding: 28px 16px 48px; }
+    .table-header, .row { grid-template-columns: 50px 1fr 90px; padding: 12px 12px; }
+    .specialty-banner { flex-direction: column; }
+    .specialty-banner-label { writing-mode: horizontal-tb; transform: none; min-width: unset; padding: 10px 16px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- MASTHEAD -->
+<header class="masthead">
+  <div class="masthead-top">
+    <div class="forbes-logo">ESTIN<span>.</span></div>
+    <div class="masthead-badge">
+      Classement Académique Officiel<br>
+      Année 2025 / 2026 · Semestre 1
+    </div>
+  </div>
+  <div class="masthead-bottom">
+    <span class="masthead-tag red">Top Étudiants</span>
+    <span class="masthead-sep">·</span>
+    <span class="masthead-tag">2CS — Cycle Spécialité</span>
+    <span class="masthead-sep">·</span>
+    <span class="masthead-tag gold">Intelligence Artificielle</span>
+    <span class="masthead-sep">·</span>
+    <span class="masthead-tag">Effectif 2CS IA · 99 Étudiants</span>
+  </div>
+</header>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-eyebrow">Palmarès Officiel</div>
+  <h1 class="hero-title">Les <em>10 Premiers</em><br>de la Promotion 2CS</h1>
+  <div class="hero-specialty">&#9632;&nbsp; Spécialité · Intelligence Artificielle</div>
+  <div class="hero-meta">
+    <div class="hero-meta-item">
+      <strong>Établissement</strong>
+      ESTIN — École Supérieure en Sciences<br>et Technologies de l'Informatique et du Numérique
+    </div>
+    <div class="hero-divider"></div>
+    <div class="hero-meta-item">
+      <strong>Promotion</strong>
+      2ème année Cycle Spécialité (2CS)
+    </div>
+    <div class="hero-divider"></div>
+    <div class="hero-meta-item">
+      <strong>Effectif 2CS IA</strong>
+      99 Étudiants
+    </div>
+  </div>
+</div>
+
+<!-- CONTENT -->
+<div class="content">
+
+  <!-- PODIUM -->
+  <div class="section-header">
+    <span class="section-title">Podium</span>
+    <div class="section-line"></div>
+  </div>
+  <p class="section-sub">Les trois meilleurs résultats — Semestre 1 · 2CS Intelligence Artificielle</p>
+
+  <div class="podium">
+    <!-- RANK 1 -->
+    <div class="podium-card rank-1">
+      <div class="podium-rank">1</div>
+      <div class="podium-medal">N° 1 · Meilleur étudiant</div>
+      <div class="podium-name">
+        HIDOUD
+        <span class="podium-fname">Yahia</span>
+      </div>
+      <div class="podium-score">16,40 <span>/ 20</span></div>
+    </div>
+    <!-- RANK 2 -->
+    <div class="podium-card rank-2">
+      <div class="podium-rank">2</div>
+      <div class="podium-medal">N° 2</div>
+      <div class="podium-name">
+        SAHKI
+        <span class="podium-fname">Abderrahmane</span>
+      </div>
+      <div class="podium-score">16,11 <span>/ 20</span></div>
+    </div>
+    <!-- RANK 3 -->
+    <div class="podium-card rank-3">
+      <div class="podium-rank">3</div>
+      <div class="podium-medal">N° 3</div>
+      <div class="podium-name">
+        BOUHLAIS
+        <span class="podium-fname">Mohamed Islem</span>
+      </div>
+      <div class="podium-score">15,94 <span>/ 20</span></div>
+    </div>
+  </div>
+
+  <!-- TABLE ranks 4–10 -->
+  <div class="ranking-table">
+    <div class="table-header">
+      <span>Rang</span>
+      <span>Étudiant(e)</span>
+      <span class="col-score">Moyenne S1</span>
+    </div>
+
+    <div class="row">
+      <div class="row-rank">4</div>
+      <div class="row-name">
+        <div class="row-lname">HALLADJ</div>
+        <div class="row-fname">Adem</div>
+      </div>
+      <div class="row-score">15,65<div class="bar" style="width:78%"></div></div>
+    </div>
+
+    <div class="row">
+      <div class="row-rank">5</div>
+      <div class="row-name">
+        <div class="row-lname">OUHAB</div>
+        <div class="row-fname">Redouane</div>
+      </div>
+      <div class="row-score">15,60<div class="bar" style="width:78%"></div></div>
+    </div>
+
+    <div class="row">
+      <div class="row-rank">6</div>
+      <div class="row-name">
+        <div class="row-lname">BOURAOUI</div>
+        <div class="row-fname">Ziad Rafik</div>
+      </div>
+      <div class="row-score">15,39<div class="bar" style="width:77%"></div></div>
+    </div>
+
+    <div class="row">
+      <div class="row-rank">7</div>
+      <div class="row-name">
+        <div class="row-lname">LARAB</div>
+        <div class="row-fname">Ouassim</div>
+      </div>
+      <div class="row-score">15,00<div class="bar" style="width:75%"></div></div>
+    </div>
+
+    <div class="row">
+      <div class="row-rank">8</div>
+      <div class="row-name">
+        <div class="row-lname">BENYAHIA</div>
+        <div class="row-fname">Nasreddine</div>
+      </div>
+      <div class="row-score">14,93<div class="bar" style="width:75%"></div></div>
+    </div>
+
+    <div class="row">
+      <div class="row-rank">9</div>
+      <div class="row-name">
+        <div class="row-lname">OUNIS</div>
+        <div class="row-fname">Younes</div>
+      </div>
+      <div class="row-score">14,90<div class="bar" style="width:74%"></div></div>
+    </div>
+
+    <div class="row">
+      <div class="row-rank">10</div>
+      <div class="row-name">
+        <div class="row-lname">BENFERHAT</div>
+        <div class="row-fname">Mohamed Ouelhadj Aymen</div>
+      </div>
+      <div class="row-score">14,89<div class="bar" style="width:74%"></div></div>
+    </div>
+  </div>
+
+  <!-- STATS STRIP -->
+  <div class="stats-strip">
+    <div class="stat">
+      <div class="stat-value">99</div>
+      <div class="stat-label">Effectif<br>2CS IA</div>
+    </div>
+    <div class="stat">
+      <div class="stat-value">16,40</div>
+      <div class="stat-label">Meilleure<br>Moyenne</div>
+    </div>
+    <div class="stat">
+      <div class="stat-value">10</div>
+      <div class="stat-label">Étudiants<br>Classés</div>
+    </div>
+    <div class="stat">
+      <div class="stat-value">S1</div>
+      <div class="stat-label">Semestre<br>2025 / 26</div>
+    </div>
+  </div>
+
+  <!-- SPECIALTY BANNER -->
+  <div class="specialty-banner">
+    <div class="specialty-banner-label">Spécialité</div>
+    <div class="specialty-banner-content">
+      <div class="specialty-banner-title"><em>Intelligence Artificielle</em> — 2CS</div>
+      <div class="specialty-banner-desc">
+        Spécialité de la 2ème année du Cycle Spécialité à l'ESTIN — École Supérieure en Sciences
+        et Technologies de l'Informatique et du Numérique. Promotion 2025/2026, Sétif, Algérie.
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <p class="footer-note">
+      Classement établi sur la base des moyennes du premier semestre de l'année académique 2025/2026.
+      Source officielle : Administration pédagogique de l'ESTIN. Données nominatives diffusées avec l'accord de l'établissement.
+    </p>
+    <div class="footer-logo">ESTIN.</div>
+  </div>
+
+</div>
+
+</body>
+</html>
